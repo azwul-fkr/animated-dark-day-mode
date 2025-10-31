@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day Night Toggle</title>
+  <style>
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #89f7fe, #66a6ff);
+      transition: background 1s ease;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .toggle {
+      width: 120px;
+      height: 60px;
+      background: linear-gradient(to right, #fce38a, #f38181);
+      border-radius: 50px;
+      position: relative;
+      cursor: pointer;
+      transition: background 1s ease;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .circle {
+      width: 50px;
+      height: 50px;
+      background: #fff;
+      border-radius: 50%;
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      transition: all 1s ease;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 22px;
+    }
+
+    /* State malam */
+    .night {
+      background: linear-gradient(to right, #2c3e50, #4ca1af);
+    }
+
+    .night .circle {
+      left: 65px;
+      background: #f1c40f;
+      box-shadow: 0 0 20px #f1c40f;
+      transform: rotate(360deg);
+    }
+
+    /* Ikon animasi */
+    .sun::before {
+      content: "☀️";
+    }
+
+    .moon::before {
+      content: "🌙";
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="toggle" id="themeToggle">
+    <div class="circle sun"></div>
+  </div>
+
+  <script>
+    const toggle = document.getElementById('themeToggle');
+    const circle = toggle.querySelector('.circle');
+    let isNight = false;
+
+    toggle.addEventListener('click', () => {
+      isNight = !isNight;
+      toggle.classList.toggle('night');
+      circle.classList.toggle('sun');
+      circle.classList.toggle('moon');
+
+      // Ubah warna latar belakang body
+      document.body.style.background = isNight
+        ? 'linear-gradient(135deg, #0f2027, #203a43, #2c5364)'
+        : 'linear-gradient(135deg, #89f7fe, #66a6ff)';
+    });
+  </script>
+
+</body>
+</html>
